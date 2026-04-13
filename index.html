@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegePeak | Bangladesh's #1 US Admission Cohort</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #3373FF;
+            --primary-hover: #3D7AFF;
+            --primary-light: #7BA4FF;
+            --primary-lighter: #B8CEFF;
+            --primary-bg: #F5F8FF;
+            --dark: #000000;
+            --text-main: #404040;
+            --gray: #808080;
+            --gray-light: #BFBFBF;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(51, 115, 255, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-bg);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 16px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #404040;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, var(--white) 100%);
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--primary) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-main);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .trust-counters {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .counter-num {
+            display: block;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .counter-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-popular {
+            background-color: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .badge-premium {
+            background-color: #FFF9E6;
+            color: #FFB800;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .service-list {
+            margin-bottom: 32px;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .service-list i {
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background-color: var(--primary-lighter);
+            z-index: 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            z-index: 0;
+            animation: lineAnim 4s linear infinite;
+        }
+
+        @keyframes lineAnim {
+            0% { width: 0; left: 50px; }
+            50% { width: calc(100% - 100px); left: 50px; }
+            100% { width: 0; left: calc(100% - 50px); }
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 28px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .step:hover .step-icon {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Acceptances */
+        .acceptances {
+            padding: 100px 0;
+            background-color: var(--primary-bg);
+        }
+
+        .acceptances-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .uni-chip {
+            background-color: var(--white);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-main);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+
+        .uni-chip:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 40px;
+            color: var(--primary);
+            opacity: 0.1;
+            position: absolute;
+            top: 30px;
+            left: 30px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--dark);
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Contact Section */
+        .contact-cta {
+            padding: 100px 0;
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            color: var(--white);
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .contact-cta p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background-color: var(--primary-bg);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline-white:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 0 40px;
+            background-color: var(--white);
+            border-top: 1px solid #F0F0F0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #F0F0F0;
+            color: var(--gray-light);
+            font-size: 13px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background-color: var(--white);
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 24px;
+            position: relative;
+            overflow-y: auto;
+            transform: translateY(50px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 48px;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .modal-title {
+            font-size: 32px;
+            margin-bottom: 32px;
+            padding-right: 40px;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border-bottom: 1px solid #F0F0F0;
+            margin-bottom: 8px;
+        }
+
+        .accordion-header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        .accordion-header i {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            padding-bottom: 20px;
+        }
+
+        .modal-cta {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 48px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .timeline::before { display: none; }
+            .timeline { flex-direction: column; gap: 40px; }
+            .step { padding: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 36px; }
+            .hero-btns { flex-direction: column; }
+            .cta-btns { flex-direction: column; }
+            .modal-container { padding: 32px 24px; }
+            .modal-title { font-size: 24px; }
+            .contact-cta h2 { font-size: 32px; }
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100%;
+            background-color: var(--white);
+            z-index: 1500;
+            padding: 80px 40px;
+            transition: 0.4s ease;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul li {
+            margin-bottom: 24px;
+        }
+
+        .mobile-nav ul li a {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .overlay-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1400;
+            display: none;
+        }
+
+        .overlay-bg.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">College<span>Peak</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#acceptances">Acceptances</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="https://calendly.com/collegepeak/free-guideline-session" target="_blank" class="btn btn-primary">📅 Book a Free Meeting</a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="overlay-bg" id="overlay-bg"></div>
+    <div class="mobile-nav" id="mobile-nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#acceptances">Acceptances</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li style="margin-top: 40px;"><a href="https://calendly.com/collegepeak/free-guideline-session" target="_blank" class="btn btn-primary" style="width: 100%;">📅 Book a Free Meeting</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="reveal">Your Dream US University.<br><span>Full Scholarship.</span> We'll Get You There.</h1>
+            <p class="reveal">Bangladesh's most trusted US undergraduate admission cohort — guiding students from zero to acceptance at top American universities.</p>
+            
+            <div class="hero-btns reveal">
+                <a href="#services" class="btn btn-primary">Explore Our Programs</a>
+                <a href="https://calendly.com/collegepeak/free-guideline-session" target="_blank" class="btn btn-outline">Book Free Consultation</a>
+            </div>
+
+            <div class="trust-counters reveal">
+                <div class="counter-item">
+                    <span class="counter-num" data-target="50">0+</span>
+                    <span class="counter-label">Students Accepted</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-num" data-target="100">0</span>
+                    <span class="counter-label">Top 100 US Universities</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-num" data-target="100">0</span>
+                    <span class="counter-label">Scholarships Won</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Comprehensive US Admission Support</h2>
+                <p>We guide you through every step of your journey to studying in the United States.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Regular Cohort -->
+                <div class="service-card reveal">
+                    <span class="badge badge-popular">Most Popular</span>
+                    <span class="service-icon">👥</span>
+                    <h3>Regular Cohort</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Group sessions</li>
+                        <li><i class="fas fa-check-circle"></i> Essay support</li>
+                        <li><i class="fas fa-check-circle"></i> College matching</li>
+                        <li><i class="fas fa-check-circle"></i> Document review</li>
+                        <li><i class="fas fa-check-circle"></i> Interview coaching</li>
+                        <li><i class="fas fa-check-circle"></i> Visa guidance</li>
+                    </ul>
+                    <button class="btn btn-outline open-modal" data-modal="regular">Learn More</button>
+                </div>
+
+                <!-- Premium Cohort -->
+                <div class="service-card reveal">
+                    <span class="badge badge-premium">⭐ Best Results</span>
+                    <span class="service-icon">🚀</span>
+                    <h3>Premium Cohort</h3>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Everything in Regular</li>
+                        <li><i class="fas fa-check-circle"></i> Research paper</li>
+                        <li><i class="fas fa-check-circle"></i> Internship placement</li>
+                        <li><i class="fas fa-check-circle"></i> Volunteering project</li>
+                        <li><i class="fas fa-check-circle"></i> Competition coaching</li>
+                        <li><i class="fas fa-check-circle"></i> Specialist mentor circle</li>
+                    </ul>
+                    <button class="btn btn-primary open-modal" data-modal="premium">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>How CollegePeak Works</h2>
+            </div>
+
+            <div class="timeline reveal">
+                <div class="step">
+                    <div class="step-icon">🎯</div>
+                    <h3>Apply & Join a Cohort</h3>
+                    <p>Fill the form and get matched to the right program for your goals</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">📋</div>
+                    <h3>Build Your Profile</h3>
+                    <p>Strengthen ECAs, essays, and academics with your mentors</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">📝</div>
+                    <h3>Apply to Universities</h3>
+                    <p>Submit polished applications with full mentor support</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🎓</div>
+                    <h3>Get Accepted + Funded</h3>
+                    <p>Celebrate your offer and scholarship package</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acceptances -->
+    <section class="acceptances" id="acceptances">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>College Acceptances</h2>
+                <p>We have established relationships with top universities across the United States.</p>
+            </div>
+
+            <div class="acceptances-grid reveal">
+                <div class="uni-chip">University of Rochester</div>
+                <div class="uni-chip">Purdue University</div>
+                <div class="uni-chip">University of Minnesota</div>
+                <div class="uni-chip">Ohio State University</div>
+                <div class="uni-chip">University of Arizona</div>
+                <div class="uni-chip">University of Utah</div>
+                <div class="uni-chip">University of Alabama</div>
+                <div class="uni-chip">Auburn University</div>
+                <div class="uni-chip">University of South Florida</div>
+                <div class="uni-chip">Arizona State University</div>
+                <div class="uni-chip">University of Mississippi</div>
+                <div class="uni-chip">University of Kentucky</div>
+                <div class="uni-chip">University of Iowa</div>
+                <div class="uni-chip">University of Nebraska</div>
+                <div class="uni-chip">Virginia Tech</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>What Our Students Say</h2>
+                <p>Hear from students who achieved their dreams with our guidance.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"CollegePeak changed my future. I got into Purdue with a $24,000/year scholarship."</p>
+                    <div class="testimonial-author">Rahul I., Dhaka</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"My mentor helped me build a research paper and I got into University of Rochester."</p>
+                    <div class="testimonial-author">Nadia H., Chittagong</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"From essays to visa prep, they handled everything. Now at Arizona State on merit scholarship."</p>
+                    <div class="testimonial-author">Tanvir A., Sylhet</div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-cta" id="contact">
+        <div class="container">
+            <h2 class="reveal">Ready to Start Your US Journey?</h2>
+            <p class="reveal">Join hundreds of Bangladeshi students who made it to their dream universities.</p>
+            
+            <div class="contact-info reveal">
+                Email: contact@collegepeak.co
+            </div>
+
+            <div class="cta-btns reveal">
+                <a href="https://calendly.com/collegepeak/free-guideline-session" target="_blank" class="btn btn-white">📅 Book a Free Meeting</a>
+                <a href="mailto:contact@collegepeak.co" class="btn btn-outline-white">✉️ Email Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">College<span>Peak</span></a>
+                    <p>Bangladesh's #1 US Admission Cohort. We help you navigate the complex journey to top American universities with full scholarships.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#acceptances">Acceptances</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 CollegePeak. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-container">
+            <span class="modal-close" id="modal-close"><i class="fas fa-times"></i></span>
+            <h2 class="modal-title" id="modal-title">Cohort Details</h2>
+            
+            <div id="modal-accordion">
+                <!-- Accordion items will be injected here -->
+            </div>
+
+            <div class="modal-cta">
+                <a href="https://calendly.com/collegepeak/free-guideline-session" target="_blank" class="btn btn-primary" id="modal-cta-btn">Get Started Now</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        const overlayBg = document.getElementById('overlay-bg');
+
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            overlayBg.classList.toggle('active');
+        });
+
+        overlayBg.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            overlayBg.classList.remove('active');
+        });
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                overlayBg.classList.remove('active');
+            });
+        });
+
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter-num');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText.replace('+', '').replace(',', '');
+                const increment = target / 100;
+
+                if (count < target) {
+                    const nextCount = Math.ceil(count + increment);
+                    if (target >= 1000000) {
+                        counter.innerText = '$' + (nextCount / 1000000).toFixed(1) + 'M+';
+                    } else {
+                        counter.innerText = nextCount + (target === 50 ? '+' : '');
+                    }
+                    setTimeout(animateCounters, 20);
+                } else {
+                    if (target >= 1000000) {
+                        counter.innerText = '$1M+';
+                    } else {
+                        counter.innerText = target + (target === 50 ? '+' : '');
+                    }
+                }
+            });
+        };
+
+        // Trigger counter animation when in view
+        const counterSection = document.querySelector('.trust-counters');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                observer.unobserve(counterSection);
+            }
+        }, { threshold: 0.5 });
+        observer.observe(counterSection);
+
+        // Modal Logic
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalClose = document.getElementById('modal-close');
+        const modalTitle = document.getElementById('modal-title');
+        const modalAccordion = document.getElementById('modal-accordion');
+        const modalCtaBtn = document.getElementById('modal-cta-btn');
+
+        const regularPillars = [
+            { title: "Personalized Guidance & Planning", content: "20+ live group sessions & unlimited 1-on-1s with core mentors. Dedicated mentor for timeline, planning, and execution. Monthly roadmaps. Major/career exploration sessions. Anytime support staff." },
+            { title: "Storycraft & Application Writing", content: "1-on-1 discovery sessions. Common App and supplement strategy. Unlimited essay revision rounds. Gap year explanation support. Final edits for tone and impact." },
+            { title: "Activity Impact & Recognition Building", content: "Map activities to college impact. Guidance on leadership/research/service projects. Award identification. Common App activity section feedback. Progress check-ins." },
+            { title: "Recommender Support & School Document Review", content: "Strategic recommender selection. Brag sheet help. Transcript and document review. Resume, portfolio, school form support." },
+            { title: "College Matching & Scholarship Roadmap", content: "Curated reach/match/safety school list. Merit aid & EFC data tracker. EA/RD/scholarship timeline planning. Aid optimization guidance." },
+            { title: "Interview & Demonstrated Interest Coaching", content: "Admissions and scholarship practice interviews. Demonstrated interest techniques. Thank-you note writing help. Info session calendar planning." },
+            { title: "Travel & Visa Guidance", content: "F-1 visa interview prep. Packing and campus life planning. Orientation tips. 24/7 emergency support." },
+            { title: "Final Application Audit", content: "Line-by-line review before submission. Activities list and extra info polishing. Technical submission checks. Final confidence session." }
+        ];
+
+        const premiumPillars = [
+            ...regularPillars,
+            { title: "Research Paper Development", content: "Select a publishable topic aligned with your major. 1-on-1 guidance on research structure, writing, editing. Submit to journals or platforms and list on application." },
+            { title: "Internship Placement & Mentorship", content: "Matched to relevant internship by field. Outreach and prep support. Documented with reflection logs and supervisor recommendation letters." },
+            { title: "Targeted Volunteering & Community Impact", content: "Identify a cause and design a weekly action plan. Execute with mentor support. Build proof through metrics, testimonials, and visuals." },
+            { title: "Competition & Challenge Coaching", content: "Curated national/international contest list. Strategic prep and mentorship. Use results to enhance resume and activities list." },
+            { title: "Personal Branding & Digital Portfolio", content: "Personal website or Notion portfolio. Showcases research, internship, volunteering, awards in one link. Strengthens interviews and scholarship apps." },
+            { title: "Specialist Mentorship Circles", content: "Essay Mentor + Activities Mentor + Financial Aid Coach + Strategy Mentor. Full-time 24/7 support team." },
+            { title: "Alternative Application Pathways", content: "Multi-country university and course selection. International scholarship search. Application tracking and country-specific document/essay support." }
+        ];
+
+        const openModal = (type) => {
+            modalAccordion.innerHTML = '';
+            const pillars = type === 'regular' ? regularPillars : premiumPillars;
+            modalTitle.innerText = type === 'regular' ? "Regular Cohort — What's Included" : "Premium Cohort — What's Included";
+            modalCtaBtn.innerText = type === 'regular' ? "Get Started with Regular Program" : "Get Started with Premium Program";
+
+            if (type === 'premium') {
+                const header = document.createElement('div');
+                header.style.marginBottom = '20px';
+                header.style.fontWeight = '700';
+                header.style.color = 'var(--primary)';
+                header.innerText = "✅ Everything in Regular, PLUS:";
+                modalAccordion.appendChild(header);
+            }
+
+            pillars.forEach((p, index) => {
+                const item = document.createElement('div');
+                item.className = 'accordion-item';
+                item.innerHTML = `
+                    <div class="accordion-header">
+                        ${p.title}
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>${p.content}</p>
+                    </div>
+                `;
+                modalAccordion.appendChild(item);
+
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        document.querySelectorAll('.open-modal').forEach(btn => {
+            btn.addEventListener('click', () => openModal(btn.getAttribute('data-modal')));
+        });
+
+        const closeModal = () => {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
+
